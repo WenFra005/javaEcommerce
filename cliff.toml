@@ -29,6 +29,7 @@ sort_commits = "newest"
 tag_pattern = "v[0-9]*"
 
 commit_parsers = [
+    { sha = "e22c43b547901c821c1f20f70899eb074a82dc00", group = "Funcionalidades" },
     { message = "^feat", group = "Funcionalidades" },
     { message = "^fix", group = "Correções" },
     { message = "^docs", group = "Documentação" },
