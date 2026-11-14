@@ -56,4 +56,3 @@ jobs:
           language: Java
           force-coverage-parser: jacoco
           
-
