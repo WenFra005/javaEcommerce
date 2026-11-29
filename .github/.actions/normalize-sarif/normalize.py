@@ -2,6 +2,7 @@ import json
 import sys
 from pathlib import Path
 
+
 def main():
     if len(sys.argv) != 2:
         print("Usage: python normalize.py <path-to-sarif>")
@@ -17,20 +18,21 @@ def main():
     def fix_location(loc):
         if not isinstance(loc, dict):
             return
-        artifact = loc.get('physicalLocation', {}).get('artifactLocation', {})
-        if artifact.get('uri', '').startswith('docker://'):
-            artifact['uri'] = 'Dockerfile'
-            artifact['uriBaseId'] = '%SRCROOT%'
+        artifact = loc.get("physicalLocation", {}).get("artifactLocation", {})
+        if artifact.get("uri", "").startswith("docker://"):
+            artifact["uri"] = "Dockerfile"
+            artifact["uriBaseId"] = "%SRCROOT%"
 
-    for run in data.get('runs', []):
-        for result in run.get('results', []):
-            for location in result.get('locations', []):
+    for run in data.get("runs", []):
+        for result in run.get("results", []):
+            for location in result.get("locations", []):
                 fix_location(location)
-            for related in result.get('relatedLocations', []):
+            for related in result.get("relatedLocations", []):
                 fix_location(related)
 
     path.write_text(json.dumps(data, indent=2))
     print(f"Normalized SARIF file: {path}")
+
 
 if __name__ == "__main__":
     main()
