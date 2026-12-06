@@ -1,4 +1,4 @@
-FROM maven:3.9.16-amazoncorretto-25-alpine AS build
+FROM maven:3.10.0-amazoncorretto-27-alpine AS build
 WORKDIR /app
 COPY pom.xml .
 RUN mvn dependency:go-offline -q
