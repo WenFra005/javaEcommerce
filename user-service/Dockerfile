@@ -15,7 +15,7 @@ RUN jlink --add-modules java.base,java.logging,java.management,java.sql,java.scr
     --no-header-files \
     --no-man-pages \
     --output /custom-jre
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk upgrade --no-cache busybox zlib libssl3 libcrypto3
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 ENV JAVA_HOME=/opt/jre
