@@ -7,6 +7,11 @@ on:
         description: "Versão sem o prefixo v (ex.: 0.1.0)"
         required: true
         type: string
+      dry_run:
+        description: "Simula a release sem enviar branch nem criar PR"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -22,43 +27,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Validate version
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::A versão deve seguir o formato SemVer X.Y.Z, sem o prefixo v."
-            exit 1
-          fi
-
       - name: Checkout main history
         uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
-      - name: Check release references
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          branch="release/${VERSION}"
-          tag="v${VERSION}"
-
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
-            echo "::error::A branch ${branch} já existe no remoto."
-            exit 1
-          fi
-
-          if git rev-parse --verify "refs/tags/${tag}" >/dev/null 2>&1 || \
-             git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
-            echo "::error::A tag ${tag} já existe."
-            exit 1
-          fi
-
-      - name: Create release branch
-        env:
-          VERSION: ${{ inputs.version }}
-        run: git switch -c "release/${VERSION}"
+      - name: Prepare release branch
+        uses: ./.github/.actions/prepare-release-branch
+        with:
+          version: ${{ inputs.version }}
 
       - name: Generate changelog
         uses: orhun/git-cliff-action@v4
@@ -71,26 +49,18 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Commit changelog
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CHANGELOG.md
-
-          if git diff --cached --quiet; then
-            echo "::error::O git-cliff não gerou alterações no CHANGELOG.md."
-            exit 1
-          fi
-
-          git commit -m "docs: preparar changelog da versão ${VERSION}"
+        uses: ./.github/.actions/commit-release-changes
+        with:
+          version: ${{ inputs.version }}
 
       - name: Push release branch
+        if: ${{ inputs.dry_run != true }}
         env:
           VERSION: ${{ inputs.version }}
         run: git push --set-upstream origin "release/${VERSION}"
 
       - name: Create pull request
+        if: ${{ inputs.dry_run != true }}
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
