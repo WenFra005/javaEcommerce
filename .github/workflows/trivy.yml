@@ -50,6 +50,7 @@ jobs:
           output: trivy-report.sarif
           severity: CRITICAL,HIGH,MEDIUM
           ignore-unfixed: true
+          exit-code: '1'
 
       - name: Normalize SARIF report
         uses: ./.github/.actions/normalize-sarif

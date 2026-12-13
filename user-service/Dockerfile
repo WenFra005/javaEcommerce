@@ -12,7 +12,7 @@ RUN for attempt in 1 2 3; do \
 COPY src ./src
 RUN mvn clean package -DskipTests -q
 
-FROM amazoncorretto:27-alpine-jdk AS jre-builder
+FROM amazoncorretto:25-alpine-jdk AS jre-builder
 WORKDIR /app
 RUN apk upgrade --no-cache && apk add --no-cache binutils
 COPY --from=build /app/target/user-service.jar /app.jar
