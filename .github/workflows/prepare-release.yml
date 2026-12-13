@@ -30,7 +30,7 @@ jobs:
       - name: Checkout main history
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Checkout release workflow actions
