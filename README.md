@@ -188,6 +188,8 @@ act workflow_dispatch \
 
 Com `dry_run=true`, o workflow não envia a branch nem cria a pull request. Ele ainda consulta o remoto para verificar referências e pode consultar a API do GitHub ao gerar o changelog. Para evitar alterações no checkout local, faça a simulação em um clone descartável.
 
+Para executar uma release real, configure o secret de repositório `RELEASE_TOKEN` com um token que tenha acesso ao repositório e permissão `Pull requests: write`. O token padrão do GitHub Actions pode enviar a branch, mas não consegue criar a pull request quando a opção de permitir que o Actions crie pull requests está desabilitada nas configurações do repositório.
+
 ## Como Contribuir
 
 Contribuições são bem-vindas.
