@@ -1,0 +1,66 @@
+name: Prepare release branch
+description: Validate a release version, check existing refs, create its branch, and update the project version.
+inputs:
+  version:
+    description: Release version in X.Y.Z format, without the v prefix.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Validate version
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+          echo "::error::A versão deve seguir o formato SemVer X.Y.Z, sem o prefixo v."
+          exit 1
+        fi
+
+    - name: Check release references
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        branch="release/${VERSION}"
+        tag="v${VERSION}"
+
+        if git ls-remote --exit-code --heads origin "refs/heads/${branch}" >/dev/null; then
+          echo "::error::A branch ${branch} já existe no remoto."
+          exit 1
+        else
+          status=$?
+          if [[ "$status" -ne 2 ]]; then
+            echo "::error::Não foi possível verificar a branch ${branch} no remoto."
+            exit "$status"
+          fi
+        fi
+
+        if git rev-parse --verify "refs/tags/${tag}" >/dev/null 2>&1; then
+          echo "::error::A tag ${tag} já existe."
+          exit 1
+        fi
+
+        if git ls-remote --exit-code --tags origin "refs/tags/${tag}" "refs/tags/${tag}^{}" >/dev/null; then
+          echo "::error::A tag ${tag} já existe no remoto."
+          exit 1
+        else
+          status=$?
+          if [[ "$status" -ne 2 ]]; then
+            echo "::error::Não foi possível verificar a tag ${tag} no remoto."
+            exit "$status"
+          fi
+        fi
+
+    - name: Create release branch
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: git switch -c "release/${VERSION}"
+
+    - name: Set project version
+      shell: bash
+      working-directory: user-service
+      env:
+        VERSION: ${{ inputs.version }}
+      run: ./mvnw -B org.codehaus.mojo:versions-maven-plugin:2.18.0:set -DnewVersion="${VERSION}" -DgenerateBackupPoms=false
