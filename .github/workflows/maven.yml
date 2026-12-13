@@ -5,10 +5,12 @@ on:
     branches: [ "dev", "main" ]
     paths:
       - 'user-service/**'
+      - '.github/workflows/maven.yml'
   pull_request:
     branches: [ "dev", "main" ]
     paths:
       - 'user-service/**'
+      - '.github/workflows/maven.yml'
 
 permissions: 
   contents: write
