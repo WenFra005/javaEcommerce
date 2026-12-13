@@ -173,6 +173,21 @@ cd user-service
 
 Se estiver usando a IDE VS Code, você pode utilizar a aba de testes onde a própria IDE executará os testes e exibir um relatório de cobertura de forma automática e nativa.
 
+### Simular a preparação de uma release localmente
+
+Com o [`act`](https://github.com/nektos/act) instalado, defina `GITHUB_TOKEN` no ambiente com um token fine-grained de somente leitura (`Contents: read`) para este repositório e execute na raiz:
+
+```bash
+act workflow_dispatch \
+  -W .github/workflows/prepare-release.yml \
+  -j prepare \
+  --input version=0.1.0 \
+  --input dry_run=true \
+  --secret GITHUB_TOKEN="$GITHUB_TOKEN"
+```
+
+Com `dry_run=true`, o workflow não envia a branch nem cria a pull request. Ele ainda consulta o remoto para verificar referências e pode consultar a API do GitHub ao gerar o changelog. Para evitar alterações no checkout local, faça a simulação em um clone descartável.
+
 ## Como Contribuir
 
 Contribuições são bem-vindas.
