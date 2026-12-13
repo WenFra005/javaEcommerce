@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout main history
+      - name: Checkout release source history
         uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
