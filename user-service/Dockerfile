@@ -2,7 +2,13 @@ FROM maven:3.10.0-amazoncorretto-25-alpine AS build
 RUN apk upgrade --no-cache
 WORKDIR /app
 COPY pom.xml .
-RUN mvn dependency:go-offline -q
+RUN for attempt in 1 2 3; do \
+        mvn dependency:go-offline -q && exit 0; \
+        if [ "$attempt" -lt 3 ]; then \
+            sleep "$((attempt * 10))"; \
+        fi; \
+    done; \
+    exit 1
 COPY src ./src
 RUN mvn clean package -DskipTests -q
 
