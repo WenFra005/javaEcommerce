@@ -68,7 +68,7 @@ jobs:
       - name: Create pull request
         if: ${{ inputs.dry_run != true }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           VERSION: ${{ inputs.version }}
         run: |
           gh pr create \
