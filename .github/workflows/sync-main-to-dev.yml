@@ -1,0 +1,72 @@
+name: Sync main to dev
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-main-to-dev
+  cancel-in-progress: false
+
+jobs:
+  sync-main-to-dev:
+    name: Create or update back-merge pull request
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN }}
+
+      - name: Fetch protected branches
+        run: git fetch origin main dev
+
+      - name: Check whether dev is synchronized
+        id: synchronization
+        run: |
+          if git merge-base --is-ancestor origin/dev HEAD; then
+            echo "synchronized=true" >> "$GITHUB_OUTPUT"
+            echo "dev já está sincronizada com main; nenhum PR será criado."
+          else
+            echo "synchronized=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update synchronization branch
+        if: steps.synchronization.outputs.synchronized != 'true'
+        run: |
+          git checkout -B chore/sync-main-to-dev origin/main
+          git push --force-with-lease origin chore/sync-main-to-dev
+
+      - name: Update existing pull request or create a new one
+        if: steps.synchronization.outputs.synchronized != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          existing_pr="$(gh pr list --state open --base dev --head chore/sync-main-to-dev --json number --jq '.[0].number')"
+
+          if [[ -n "$existing_pr" ]]; then
+            echo "PR #${existing_pr} já existe e a branch foi atualizada."
+          else
+            gh pr create \
+              --base dev \
+              --head chore/sync-main-to-dev \
+              --title "chore(sync): sincronizar main com dev" \
+              --body "## Back-merge automático
+
+Esta PR sincroniza as mudanças de `main` com `dev` após uma release.
+
+### Como fazer o merge
+
+Use **Create a merge commit** ao mesclar esta PR. Não use squash, pois o squash pode alterar o histórico e dificultar a sincronização futura.
+
+Conflitos não são resolvidos automaticamente e devem ser tratados manualmente."
+          fi
