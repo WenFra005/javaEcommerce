@@ -1,6 +1,7 @@
 # Registro de Alterações
 
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
+
 ## 0.1.0 - 13/12/2026
 
 ### Correções
@@ -19,18 +20,15 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 - [`bee91e4`](https://github.com/WenFra005/javaEcommerce/commit/bee91e4beb46b57b20da5f6cfb194a27cd1e52bb) Corrige actions do Codacy para versões específicas e ajusta diretório de trabalho para cobertura de testes (#27)
 
-
 ### Documentação
 
 - [`78992a4`](https://github.com/WenFra005/javaEcommerce/commit/78992a43c779f067bc25a15e2bcb019e76a5fb03) Remove badge do SonarQube e atualiza links dos diagramas para o diretório correto (#37)
 
 - [`08601a8`](https://github.com/WenFra005/javaEcommerce/commit/08601a8e3e61671c447fa106ae8cd1dd6fea5438) Atualiza badges de qualidade para incluir Codacy
 
-
 ### Funcionalidades
 
 - [`a8ac1da`](https://github.com/WenFra005/javaEcommerce/commit/a8ac1da35e541406454b554abd12075ef9117d18) Serviço de usuários finalizado (#23)
-
 
 ### Integração Contínua
 
@@ -57,7 +55,6 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 - [`91cf8ea`](https://github.com/WenFra005/javaEcommerce/commit/91cf8ead19c79f7f1077ffdc4f87de9b81dda6be) Atualizar caminhos para o fluxo de trabalho de cobertura do Codacy (#43)
 
 - [`d3789a3`](https://github.com/WenFra005/javaEcommerce/commit/d3789a3b338c02a7238a34642d25b345553c3711) Ajustar workflow de publicação de imagens Docker e configuração do git-cliff (#42)
-
 
 ### Outras Alterações
 
@@ -99,16 +96,13 @@ Co-authored-by: WenFra005 <173303162+WenFra005@users.noreply.github.com>
 
 - [`72336a2`](https://github.com/WenFra005/javaEcommerce/commit/72336a2b7989eb444f3e59774c5b175cef667b97) Initial commit
 
-
 ### Refatoração
 
 - [`dae08d5`](https://github.com/WenFra005/javaEcommerce/commit/dae08d5d6b7d54ff3726ef67ff5c4a5ae95b4ff4) Prepare user service for first official release (#60)
 
-
 ### Reversões
 
 - [`557f1c7`](https://github.com/WenFra005/javaEcommerce/commit/557f1c76c3e226288259f0ca39ba19672bedb905) Ci: Adiciona workflow para escaneamento de vulnerabilidades de imagens Docker com Trivy (#67)
-
 
 ### Tarefas
 
