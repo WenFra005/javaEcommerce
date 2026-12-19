@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "maven",
+  "packages": {
+    ".": {
+      "release-type": "maven"
+    }
+  },
+  "include-component-in-tag": false,
+  "separate-pull-requests": false,
+  "changelog-sections": [
+    { "type": "feat", "section": "Funcionalidades", "hidden": false },
+    { "type": "fix", "section": "Correções", "hidden": false },
+    { "type": "perf", "section": "Desempenho", "hidden": false },
+    { "type": "refactor", "section": "Refatoração", "hidden": false },
+    { "type": "docs", "section": "Documentação", "hidden": false },
+    { "type": "build", "section": "Build", "hidden": false },
+    { "type": "chore", "section": "Tarefas", "hidden": true },
+    { "type": "ci", "section": "Integração Contínua", "hidden": true },
+    { "type": "test", "section": "Testes", "hidden": true }
+  ],
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": false
+}
