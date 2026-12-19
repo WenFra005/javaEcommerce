@@ -1,0 +1,24 @@
+name: Commit release changes
+description: Stage the updated project version and generated changelog, then commit them.
+inputs:
+  version:
+    description: Release version in X.Y.Z format, without the v prefix.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Commit changelog and project version
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add CHANGELOG.md user-service/pom.xml
+
+        if git diff --cached --quiet -- CHANGELOG.md; then
+          echo "::error::O git-cliff não gerou alterações no CHANGELOG.md."
+          exit 1
+        fi
+
+        git commit -m "docs: preparar changelog da versão ${VERSION}"

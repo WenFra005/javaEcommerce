@@ -1,0 +1,81 @@
+name: Prepare release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão sem o prefixo v (ex.: 0.1.0)"
+        required: true
+        type: string
+      dry_run:
+        description: "Simula a release sem enviar branch nem criar PR"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: prepare-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare release pull request
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout release source history
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Checkout release workflow actions
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .release-workflow
+
+      - name: Prepare release branch
+        uses: ./.release-workflow/.github/.actions/prepare-release-branch
+        with:
+          version: ${{ inputs.version }}
+
+      - name: Generate changelog
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --tag v${{ inputs.version }}
+        env:
+          OUTPUT: CHANGELOG.md
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit changelog
+        uses: ./.release-workflow/.github/.actions/commit-release-changes
+        with:
+          version: ${{ inputs.version }}
+
+      - name: Push release branch
+        if: ${{ inputs.dry_run != true }}
+        env:
+          VERSION: ${{ inputs.version }}
+        run: git push --set-upstream origin "release/${VERSION}"
+
+      - name: Create pull request
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh pr create \
+            --base main \
+            --head "release/${VERSION}" \
+            --title "docs: preparar changelog da versão ${VERSION}" \
+            --body "## Resumo
+          Prepara o CHANGELOG.md para a versão v${VERSION}.
+
+          Após a aprovação e o merge desta PR, crie a tag \`v${VERSION}\` para iniciar o workflow de produção."
