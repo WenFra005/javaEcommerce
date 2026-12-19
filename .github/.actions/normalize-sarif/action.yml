@@ -1,0 +1,14 @@
+name: 'Normalize SARIF for GitHub'
+description: 'Replaces docker:// URIs with Dockerfile path for GitHub Code Scanning.'
+inputs:
+  sarif-file:
+    description: 'Path to the SARIF file to normalize'
+    required: true
+    default: 'trivy-results.sarif'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run normalization script
+      shell: bash
+      run: |
+        python3 ${{ github.action_path }}/normalize.py "${{ inputs.sarif-file }}"
