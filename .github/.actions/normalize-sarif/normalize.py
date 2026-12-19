@@ -26,17 +26,20 @@ def _fix_location(loc, dockerfile_path):
             physical["region"] = {"startLine": 1}
 
 
+def _normalize_result(result, dockerfile_path):
+    if not isinstance(result, dict):
+        return
+
+    for location_type in ("locations", "relatedLocations"):
+        for location in result.get(location_type) or []:
+            _fix_location(location, dockerfile_path)
+
+
 def _normalize_runs(data, dockerfile_path):
     for run in data.get("runs") or []:
-        if not isinstance(run, dict):
-            continue
-        for result in run.get("results") or []:
-            if not isinstance(result, dict):
-                continue
-            for location in result.get("locations") or []:
-                _fix_location(location, dockerfile_path)
-            for related in result.get("relatedLocations") or []:
-                _fix_location(related, dockerfile_path)
+        if isinstance(run, dict):
+            for result in run.get("results") or []:
+                _normalize_result(result, dockerfile_path)
 
 
 def main():
