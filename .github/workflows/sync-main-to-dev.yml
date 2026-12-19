@@ -56,17 +56,19 @@ jobs:
           if [[ -n "$existing_pr" ]]; then
             echo "PR #${existing_pr} já existe e a branch foi atualizada."
           else
-            gh pr create \
-              --base dev \
-              --head chore/sync-main-to-dev \
-              --title "chore(sync): sincronizar main com dev" \
-              --body "## Back-merge automático
-
-Esta PR sincroniza as mudanças de `main` com `dev` após uma release.
-
-### Como fazer o merge
-
-Use **Create a merge commit** ao mesclar esta PR. Não use squash, pois o squash pode alterar o histórico e dificultar a sincronização futura.
-
-Conflitos não são resolvidos automaticamente e devem ser tratados manualmente."
+            printf '%s\n' \
+              '## Back-merge automático' \
+              '' \
+              'Esta PR sincroniza as mudanças de `main` com `dev` após uma release.' \
+              '' \
+              '### Como fazer o merge' \
+              '' \
+              'Use **Create a merge commit** ao mesclar esta PR. Não use squash, pois o squash pode alterar o histórico e dificultar a sincronização futura.' \
+              '' \
+              'Conflitos não são resolvidos automaticamente e devem ser tratados manualmente.' | \
+              gh pr create \
+                --base dev \
+                --head chore/sync-main-to-dev \
+                --title "chore(sync): sincronizar main com dev" \
+                --body-file -
           fi
