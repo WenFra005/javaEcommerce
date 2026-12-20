@@ -25,7 +25,8 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          token: ${{ secrets.RELEASE_TOKEN }}
+          # Prefer RELEASE_TOKEN: events created with GITHUB_TOKEN won't trigger downstream workflows.
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
 
       - name: Fetch protected branches
         run: git fetch origin main dev
@@ -49,7 +50,7 @@ jobs:
       - name: Update existing pull request or create a new one
         if: steps.synchronization.outputs.synchronized != 'true'
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
         run: |
           existing_pr="$(gh pr list --state open --base dev --head chore/sync-main-to-dev --json number --jq '.[0].number')"
 
