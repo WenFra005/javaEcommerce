@@ -40,6 +40,8 @@ def _normalize_runs(data, dockerfile_path):
         if not isinstance(run, dict):
             continue
         for result in run.get("results") or []:
+            if not isinstance(result, dict):
+                continue
             _normalize_result(result, dockerfile_path)
 
 
