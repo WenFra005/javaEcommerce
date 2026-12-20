@@ -37,9 +37,10 @@ def _normalize_result(result, dockerfile_path):
 
 def _normalize_runs(data, dockerfile_path):
     for run in data.get("runs") or []:
-        if isinstance(run, dict):
-            for result in run.get("results") or []:
-                _normalize_result(result, dockerfile_path)
+        if not isinstance(run, dict):
+            continue
+        for result in run.get("results") or []:
+            _normalize_result(result, dockerfile_path)
 
 
 def main():
