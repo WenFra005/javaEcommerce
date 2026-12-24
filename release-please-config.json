@@ -25,7 +25,7 @@
         {
           "type": "refactor",
           "section": "♻️ Refatoração",
-          "hidden": true
+          "hidden": false
         },
         {
           "type": "docs",
@@ -35,22 +35,37 @@
         {
           "type": "build",
           "section": "🏗️ Build",
-          "hidden": true
+          "hidden": false
         },
         {
           "type": "chore",
           "section": "🔧 Manutenção",
-          "hidden": true
+          "hidden": false
         },
         {
           "type": "ci",
           "section": "👷 CI/CD",
-          "hidden": true
+          "hidden": false
         },
         {
           "type": "test",
           "section": "🧪 Testes",
-          "hidden": true
+          "hidden": false
+        },
+        {
+          "type": "revert",
+          "section": "↩️ Reversões",
+          "hidden": false
+        },
+        {
+          "type": "deps",
+          "section": "📦 Dependências",
+          "hidden": false
+        },
+        {
+          "type": "Chore",
+          "section": "🔧 Manutenção (histórico legado)",
+          "hidden": false
         }
       ],
       
