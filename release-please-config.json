@@ -72,7 +72,8 @@
   "packages": {
     "user-service": {
       "release-type": "maven",
-      "component": "user-service"
+      "component": "user-service",
+      "release-as": "0.1.0"
     }
   }
 }
