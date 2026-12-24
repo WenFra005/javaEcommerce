@@ -58,6 +58,11 @@
           "hidden": false
         },
         {
+          "type": "deps",
+          "section": "📦 Dependências",
+          "hidden": false
+        },
+        {
           "type": "Chore",
           "section": "🔧 Manutenção (histórico legado)",
           "hidden": false
