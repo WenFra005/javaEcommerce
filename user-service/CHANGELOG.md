@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0](https://github.com/WenFra005/javaEcommerce/compare/user-service/v0.1.0...user-service/v0.1.0) (2026-12-26)
+
+
+### 🔧 Manutenção
+
+* **main:** release user-service 0.1.1-SNAPSHOT ([5b72942](https://github.com/WenFra005/javaEcommerce/commit/5b72942001a25210fa6cc459f1b71dd4cf53de57))
+
 ## 0.1.0 (2026-12-26)
 
 ### ✨ Funcionalidades
