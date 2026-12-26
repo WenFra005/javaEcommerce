@@ -173,7 +173,13 @@ cd user-service
 
 Se estiver usando a IDE VS Code, você pode utilizar a aba de testes onde a própria IDE executará os testes e exibir um relatório de cobertura de forma automática e nativa.
 
-### Simular a preparação de uma release localmente
+### Publicar uma release com Release Please
+
+No GitHub, abra **Actions > Release Please > Run workflow** e selecione a branch `main`. O workflow cria uma PR com as atualizações do changelog e da versão Maven, aguarda os checks e solicita o merge automático. Após o merge, cria a tag e a GitHub Release. As proteções e aprovações configuradas para `main` continuam sendo respeitadas.
+
+O workflow não é executado em pushes comuns. Habilite o auto-merge no repositório e configure o secret `RELEASE_TOKEN` com permissões para atualizar conteúdo e pull requests; esse token também permite que os checks e a etapa de publicação sejam executados.
+
+### Simular a preparação de uma release pelo fluxo legado
 
 Com o [`act`](https://github.com/nektos/act) instalado, defina `GITHUB_TOKEN` no ambiente com um token fine-grained de somente leitura (`Contents: read`) para este repositório e execute na raiz:
 
