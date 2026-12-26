@@ -2,11 +2,9 @@
 
 ## 0.1.0 (2026-12-26)
 
-
 ### ✨ Funcionalidades
 
 * Serviço de usuários finalizado ([#23](https://github.com/WenFra005/javaEcommerce/issues/23)) ([a8ac1da](https://github.com/WenFra005/javaEcommerce/commit/a8ac1da35e541406454b554abd12075ef9117d18))
-
 
 ### 🐛 Correções
 
@@ -15,11 +13,9 @@
 * **release:** bootstrap initial 0.1.0 changelog ([#120](https://github.com/WenFra005/javaEcommerce/issues/120)) ([8b7f57f](https://github.com/WenFra005/javaEcommerce/commit/8b7f57ffb919f2830c8f954a1cb99bf302c96feb))
 * Restaura os comentários de licença e as variáveis de ambiente ([#63](https://github.com/WenFra005/javaEcommerce/issues/63)) ([652681e](https://github.com/WenFra005/javaEcommerce/commit/652681e3fb3d0a6a20eb77778e34c822d721ca0e))
 
-
 ### ♻️ Refatoração
 
 * Prepare user service for first official release ([#60](https://github.com/WenFra005/javaEcommerce/issues/60)) ([dae08d5](https://github.com/WenFra005/javaEcommerce/commit/dae08d5d6b7d54ff3726ef67ff5c4a5ae95b4ff4))
-
 
 ### 🔧 Manutenção
 
@@ -45,7 +41,6 @@
 * **deps:** bump org.springframework.boot:spring-boot-starter-parent from 4.1.2 to 4.2.0 in /user-service ([#68](https://github.com/WenFra005/javaEcommerce/issues/68)) ([45af8f7](https://github.com/WenFra005/javaEcommerce/commit/45af8f7cc38a6382598b7e028da6cb56bd1fa730))
 * **release:** incluir commits não-docs no changelog ([#114](https://github.com/WenFra005/javaEcommerce/issues/114)) ([ba9d8c2](https://github.com/WenFra005/javaEcommerce/commit/ba9d8c256cc61ef848e63b6245761eb90c37eb69))
 * remove SonarCloud support ([#41](https://github.com/WenFra005/javaEcommerce/issues/41)) ([728f59c](https://github.com/WenFra005/javaEcommerce/commit/728f59c10d22edf4cf0e0064a386211fb8c7afb9))
-
 
 ### 👷 CI/CD
 
