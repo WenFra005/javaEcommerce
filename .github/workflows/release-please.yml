@@ -1,12 +1,11 @@
-# Este workflow substitui o prepare-release.yml.
-# Após a validação da automação, prepare-release.yml e cliff.toml podem ser removidos em um PR separado.
 name: Release Please
 
 on:
-  push:
+  workflow_dispatch:
+  pull_request:
+    types: [closed]
     branches:
       - main
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,15 +16,74 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release-please:
-    name: Update release pull request
+  prepare-release:
+    name: Prepare and merge release pull request
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Require main branch and release token
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Execute este workflow selecionando a branch main."
+            exit 1
+          fi
+          if [[ -z "$RELEASE_TOKEN" ]]; then
+            echo "::error::Configure o secret RELEASE_TOKEN para executar a automação de release."
+            exit 1
+          fi
+
+      - name: Run Release Please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.RELEASE_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          target-branch: main
+
+      - name: Wait for checks and merge release pull request
+        if: steps.release.outputs.prs_created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          RELEASE_PRS: ${{ steps.release.outputs.prs }}
+        run: |
+          pull_request_url="$(jq -r '.[0].html_url // empty' <<< "$RELEASE_PRS")"
+          if [[ -z "$pull_request_url" ]]; then
+            echo "::error::Release Please informou uma PR sem fornecer sua URL."
+            exit 1
+          fi
+
+          gh pr checks "$pull_request_url" --watch --fail-fast
+          gh pr merge "$pull_request_url" --auto --squash
+
+  publish-release:
+    name: Create release tag and GitHub release
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.ref == 'release-please--branches--main--components--user-service'
     runs-on: ubuntu-latest
 
     steps:
-      - name: Run Release Please
+      - name: Require release token
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if [[ -z "$RELEASE_TOKEN" ]]; then
+            echo "::error::Configure o secret RELEASE_TOKEN para publicar a release."
+            exit 1
+          fi
+
+      - name: Create release tag and GitHub release
         uses: googleapis/release-please-action@v4
         with:
-          # Prefer RELEASE_TOKEN: events created with GITHUB_TOKEN won't trigger downstream workflows.
-          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+          token: ${{ secrets.RELEASE_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          target-branch: main
+          skip-github-pull-request: true
