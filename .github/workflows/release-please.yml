@@ -52,14 +52,14 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           RELEASE_PRS: ${{ steps.release.outputs.prs }}
         run: |
-          pull_request_url="$(jq -r '.[0].html_url // empty' <<< "$RELEASE_PRS")"
-          if [[ -z "$pull_request_url" ]]; then
-            echo "::error::Release Please informou uma PR sem fornecer sua URL."
+          pull_request_number="$(jq -r '.[0].number // empty' <<< "$RELEASE_PRS")"
+          if [[ -z "$pull_request_number" ]]; then
+            echo "::error::Release Please informou uma PR sem fornecer seu número."
             exit 1
           fi
 
-          gh pr checks "$pull_request_url" --watch --fail-fast
-          gh pr merge "$pull_request_url" --auto --squash
+          gh pr checks "$pull_request_number" --watch --fail-fast
+          gh pr merge "$pull_request_number" --auto --squash
 
   publish-release:
     name: Create release tag and GitHub release
