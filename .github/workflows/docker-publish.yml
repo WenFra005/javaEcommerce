@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/javaecommerce
+  IMAGE_NAME: wenfra005/javaecommerce-development
 
 jobs:
   publish_development:
