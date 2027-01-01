@@ -58,8 +58,8 @@ jobs:
             exit 1
           fi
 
-          gh pr checks "$pull_request_number" --watch --fail-fast
-          gh pr merge "$pull_request_number" --auto --squash
+          gh pr checks "$pull_request_number" --repo "$GITHUB_REPOSITORY" --watch --fail-fast
+          gh pr merge "$pull_request_number" --repo "$GITHUB_REPOSITORY" --auto --squash
 
   publish-release:
     name: Create release tag and GitHub release
