@@ -46,21 +46,6 @@ jobs:
           manifest-file: .release-please-manifest.json
           target-branch: main
 
-      - name: Wait for checks and merge release pull request
-        if: steps.release.outputs.prs_created == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          RELEASE_PRS: ${{ steps.release.outputs.prs }}
-        run: |
-          pull_request_number="$(jq -r '.[0].number // empty' <<< "$RELEASE_PRS")"
-          if [[ -z "$pull_request_number" ]]; then
-            echo "::error::Release Please informou uma PR sem fornecer seu número."
-            exit 1
-          fi
-
-          gh pr checks "$pull_request_number" --repo "$GITHUB_REPOSITORY" --watch --fail-fast
-          gh pr merge "$pull_request_number" --repo "$GITHUB_REPOSITORY" --auto --squash
-
   publish-release:
     name: Create release tag and GitHub release
     if: >-
