@@ -3,7 +3,7 @@ name: Docker publish production
 on:
   push:
     tags:
-      - "v*.*.*"
+      - "user-service-*.*.*"
 
 permissions:
   contents: read
@@ -29,8 +29,8 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "::error::A tag de release deve seguir o formato vX.Y.Z."
+          if [[ ! "$RELEASE_TAG" =~ ^user-service-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::A tag de release deve seguir o formato user-service-X.Y.Z."
             exit 1
           fi
 
@@ -38,7 +38,7 @@ jobs:
         id: meta
         shell: bash
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="${GITHUB_REF_NAME#user-service-}"
           sha_short="$(git rev-parse --short HEAD)"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "sha_short=${sha_short}" >> "$GITHUB_OUTPUT"

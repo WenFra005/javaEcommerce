@@ -2,7 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "bootstrap-sha": "72336a2b7989eb444f3e59774c5b175cef667b97",
   "include-component-in-tag": true,
-  "tag-separator": "/",
+  "include-v-in-tag": false,
+  "tag-separator": "-",
   "separate-pull-requests": true,
   "bump-minor-pre-major": true,
   "bump-patch-for-minor-pre-major": false,
@@ -72,7 +73,8 @@
   "packages": {
     "user-service": {
       "release-type": "maven",
-      "component": "user-service"
+      "component": "user-service",
+      "release-as": "0.1.0"
     }
   }
 }
